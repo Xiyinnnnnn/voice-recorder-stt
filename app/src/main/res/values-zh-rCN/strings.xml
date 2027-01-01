@@ -37,4 +37,8 @@
     <string name="change_microphone_mode_confirmation">这会改变您的设备音频路由及处理方式。结果因设备而异，可能对音量、噪音等因素产生影响。</string>
     <string name="filename_pattern">文件名模式</string>
     <string name="filename_pattern_must_contain_all">必须包含所有唯一文件名的占位符（%Y、%M、%D、%h、%m、%s）</string>
+    <string name="transcribe">转文字</string>
+    <string name="transcribing">正在转写…</string>
+    <string name="no_speech">没有识别到语音</string>
+    <string name="speaker_line">说话人%1$d：%2$s</string>
 </resources>

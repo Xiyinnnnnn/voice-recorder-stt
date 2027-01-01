@@ -1,6 +1,7 @@
 package org.fossify.voicerecorder.adapters
 
 import android.annotation.SuppressLint
+import android.content.Intent
 import android.view.Menu
 import android.view.View
 import android.view.ViewGroup
@@ -17,6 +18,9 @@ import org.fossify.commons.helpers.ensureBackgroundThread
 import org.fossify.commons.views.MyRecyclerView
 import org.fossify.voicerecorder.BuildConfig
 import org.fossify.voicerecorder.R
+import org.fossify.voicerecorder.activities.EXTRA_PATH
+import org.fossify.voicerecorder.activities.EXTRA_TITLE
+import org.fossify.voicerecorder.activities.TranscribeActivity
 import org.fossify.voicerecorder.activities.SimpleActivity
 import org.fossify.voicerecorder.databinding.ItemRecordingBinding
 import org.fossify.voicerecorder.dialogs.DeleteConfirmationDialog
@@ -50,6 +54,7 @@ class RecordingsAdapter(
     override fun prepareActionMode(menu: Menu) {
         menu.apply {
             findItem(R.id.cab_rename).isVisible = isOneItemSelected()
+            findItem(R.id.cab_transcribe).isVisible = isOneItemSelected()
             findItem(R.id.cab_open_with).isVisible = isOneItemSelected()
         }
     }
@@ -61,6 +66,7 @@ class RecordingsAdapter(
 
         when (id) {
             R.id.cab_rename -> renameRecording()
+            R.id.cab_transcribe -> transcribeRecording()
             R.id.cab_share -> shareRecordings()
             R.id.cab_delete -> askConfirmDelete()
             R.id.cab_select_all -> selectAll()
@@ -122,6 +128,16 @@ class RecordingsAdapter(
             finishActMode()
             refreshListener.refreshRecordings()
         }
+    }
+
+    private fun transcribeRecording() {
+        val recording = getItemWithKey(selectedKeys.first()) ?: return
+        activity.startActivity(
+            Intent(activity, TranscribeActivity::class.java)
+                .putExtra(EXTRA_PATH, recording.path)
+                .putExtra(EXTRA_TITLE, recording.title)
+        )
+        finishActMode()
     }
 
     private fun openRecordingWith() {

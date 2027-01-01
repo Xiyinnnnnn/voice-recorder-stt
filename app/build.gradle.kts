@@ -37,6 +37,7 @@ android {
         versionName = project.property("VERSION_NAME").toString()
         versionCode = project.property("VERSION_CODE").toString().toInt()
         vectorDrawables.useSupportLibrary = true
+        ndk { abiFilters += "arm64-v8a" }
     }
 
     signingConfigs {
@@ -102,6 +103,7 @@ android {
     }
 
     androidResources {
+        noCompress += "onnx"
         @Suppress("UnstableApiUsage")
         generateLocaleConfig = true
     }
@@ -137,6 +139,7 @@ detekt {
 }
 
 dependencies {
+    implementation(files("libs/sherpa-onnx.aar"))
     implementation(libs.fossify.commons)
     implementation(libs.eventbus)
     implementation(libs.audiorecordview)
