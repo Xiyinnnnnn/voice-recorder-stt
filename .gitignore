@@ -13,3 +13,4 @@ fastlane/report.xml
 .kotlin/
 /app/libs/
 /app/src/main/assets/stt/
+/keys/
